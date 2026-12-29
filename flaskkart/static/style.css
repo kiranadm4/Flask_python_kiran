@@ -1,0 +1,1 @@
+body { background: #f7f8fa; } .search { width: min(42vw, 520px); } .product-img { height: 190px; object-fit: cover; } .card { border: 0; } .auth-card { max-width: 440px; margin: 30px auto; padding: 28px; background: white; border-radius: 12px; box-shadow: 0 4px 18px #00000012; } .quantity { max-width: 85px; } footer { font-size: .9rem; }

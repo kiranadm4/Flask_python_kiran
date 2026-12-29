@@ -1,0 +1,6 @@
+{% extends 'base.html' %}{% block title %}Shop | FlaskKart{% endblock %}
+{% block content %}<div class="p-4 mb-4 bg-light rounded-3"><h1>Everything you need, in one place.</h1><p class="mb-0">A learning e-commerce storefront built with Python and Flask.</p></div>
+<h2 class="mb-3">Products</h2><div class="row g-4">{% for product in products %}<div class="col-12 col-sm-6 col-lg-3"><div class="card h-100 shadow-sm">
+<img src="{{ product.image_url or 'https://placehold.co/600x400?text=Product' }}" class="card-img-top product-img" alt="{{ product.name }}">
+<div class="card-body d-flex flex-column"><small class="text-muted">{{ product.category }}</small><h5>{{ product.name }}</h5><p class="text-muted">{{ product.description }}</p><strong class="mt-auto fs-5">₹{{ '%.2f'|format(product.price) }}</strong><a class="btn btn-outline-primary mt-2" href="{{ url_for('product_detail', product_id=product.id) }}">View details</a>
+<form method="post" action="{{ url_for('add_to_cart', product_id=product.id) }}"><button class="btn btn-primary w-100 mt-2" {% if product.stock == 0 %}disabled{% endif %}>Add to cart</button></form></div></div></div>{% else %}<p>No products found.</p>{% endfor %}</div>{% endblock %}

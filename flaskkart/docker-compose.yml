@@ -1,0 +1,12 @@
+services:
+  web:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      SECRET_KEY: ${SECRET_KEY:-local-demo-change-me}
+      DATABASE_URL: sqlite:////app/data/flaskkart.db
+    volumes:
+      - flaskkart_data:/app/data
+volumes:
+  flaskkart_data:
